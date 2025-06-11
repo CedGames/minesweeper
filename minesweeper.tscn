@@ -1,0 +1,110 @@
+[gd_scene load_steps=6 format=3 uid="uid://bnovgj6bnve13"]
+
+[ext_resource type="Script" uid="uid://cd2c6ie0aeqc5" path="res://minesweeper.gd" id="1_1jydy"]
+[ext_resource type="Texture2D" uid="uid://jabhixyb58o" path="res://minesweeper_tiles.png" id="2_7nxku"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xrf8k"]
+texture = ExtResource("2_7nxku")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+5:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_nlm7j"]
+sources/0 = SubResource("TileSetAtlasSource_xrf8k")
+
+[sub_resource type="LabelSettings" id="LabelSettings_7nxku"]
+font_size = 32
+
+[node name="Minesweeper" type="Node2D"]
+script = ExtResource("1_1jydy")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+anchor_mode = 0
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+tile_set = SubResource("TileSet_nlm7j")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Background" type="ColorRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.341176)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -46.5
+offset_right = 44.0
+offset_bottom = 46.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WinLoseLabel" type="Label" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_7nxku")
+horizontal_alignment = 1
+
+[node name="MapSizeLabel" type="Label" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+text = "Map Size"
+horizontal_alignment = 1
+
+[node name="MapSizeLineEdit" type="LineEdit" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+placeholder_text = "Map Size"
+
+[node name="MapSizeHSlider" type="HSlider" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+min_value = 8.0
+max_value = 60.0
+value = 8.0
+rounded = true
+
+[node name="MineDensityLabel" type="Label" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+text = "Density"
+horizontal_alignment = 1
+
+[node name="MineDensityLineEdit" type="LineEdit" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+placeholder_text = "Density"
+
+[node name="MineDensityHSlider" type="HSlider" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+min_value = 0.1
+max_value = 0.9
+step = 0.1
+value = 0.1
+
+[node name="RestartButton" type="Button" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+text = "[R] Restart"
+
+[node name="ViewHintLabel" type="Label" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+text = "Press [V] to toggle UI"
+horizontal_alignment = 1
+
+[connection signal="value_changed" from="CanvasLayer/VBoxContainer/MapSizeHSlider" to="." method="_on_map_size_h_slider_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/VBoxContainer/MineDensityHSlider" to="." method="_on_mine_density_h_slider_value_changed"]
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]
