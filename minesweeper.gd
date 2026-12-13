@@ -2,6 +2,8 @@ extends Node2D
 
 @onready var tilemap : TileMapLayer = $TileMapLayer
 @onready var camera : Camera2D = $Camera2D
+@onready var ui_size : Vector2i = $CanvasLayer/VBoxContainer.size
+
 
 @export var map_size : int = 20
 @export var mine_density : float = 0.1
@@ -26,6 +28,7 @@ var mine_amount : int = 0
 var kill_cell : Vector2i = Vector2i(-1, -1)
 var dead : bool = true
 var initialized : bool = false
+var stopwatch : float = 0.0
 
 func _ready():
 	$CanvasLayer/VBoxContainer/MapSizeLineEdit.text = str(map_size)
@@ -36,6 +39,12 @@ func _ready():
 	#initialize_map(map_size, mine_density)
 	#print(mine_amount)
 	#print(tilemap.get_used_cells_by_id(0, int_to_tileset_pos(MINE)).size())
+	
+func _physics_process(delta):
+	if !dead:
+		stopwatch += delta
+		
+		$CanvasLayer/VBoxContainer/StopwatchLabel.text = str(snapped(stopwatch, 0.01)) + " seconds"
 	
 func clear_map():
 	map.clear()
@@ -128,8 +137,26 @@ func scale_window(size : int):
 	get_window().max_size = Vector2i(size + 1, size + 1) * tilemap.tile_set.tile_size * tilemap.scale.x
 	#get_window().unresizable = true # weird
 	
-	get_window().move_to_center()
+	#get_window().move_to_center()
+
+func scale_window_to_ui():
 	
+	if ui_size.x > get_window().size.x:
+		get_window().size.x = ui_size.x
+
+		get_window().min_size.x = ui_size.x
+		get_window().max_size.x = ui_size.x
+		
+	if ui_size.y > get_window().size.y:
+		get_window().size.y = ui_size.y
+
+		get_window().min_size.y = ui_size.y
+		get_window().max_size.y = ui_size.y
+		
+	
+	#get_window().move_to_center()
+	
+
 func update_remaining_mine_count_in_window_name():
 	get_window().title = "Flags: " + str(mine_amount - tilemap.get_used_cells_by_id(0, int_to_tileset_pos(FLAG)).size())
 
@@ -170,8 +197,10 @@ func check_win():
 
 func game_over(won : bool = false):
 	dead = true
+	scale_window_to_ui()
 	$CanvasLayer.visible = true
 	$CanvasLayer/VBoxContainer/WinLoseLabel.text = "You Win" if won else "You Lose"
+	stopwatch = 0.0
 	update_tiles_debug()
 
 func _input(event):

@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://bnovgj6bnve13"]
+[gd_scene format=3 uid="uid://bnovgj6bnve13"]
 
 [ext_resource type="Script" uid="uid://cd2c6ie0aeqc5" path="res://minesweeper.gd" id="1_1jydy"]
 [ext_resource type="Texture2D" uid="uid://jabhixyb58o" path="res://minesweeper_tiles.png" id="2_7nxku"]
@@ -26,18 +26,18 @@ sources/0 = SubResource("TileSetAtlasSource_xrf8k")
 [sub_resource type="LabelSettings" id="LabelSettings_7nxku"]
 font_size = 32
 
-[node name="Minesweeper" type="Node2D"]
+[node name="Minesweeper" type="Node2D" unique_id=1951570778]
 script = ExtResource("1_1jydy")
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1180346485]
 anchor_mode = 0
 
-[node name="TileMapLayer" type="TileMapLayer" parent="."]
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=861206134]
 tile_set = SubResource("TileSet_nlm7j")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2022415816]
 
-[node name="Background" type="ColorRect" parent="CanvasLayer"]
+[node name="Background" type="ColorRect" parent="CanvasLayer" unique_id=1364662045]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -45,7 +45,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.341176)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1316831908]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -58,49 +58,53 @@ offset_bottom = 46.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="WinLoseLabel" type="Label" parent="CanvasLayer/VBoxContainer"]
+[node name="WinLoseLabel" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1386539560]
 layout_mode = 2
 label_settings = SubResource("LabelSettings_7nxku")
 horizontal_alignment = 1
 
-[node name="MapSizeLabel" type="Label" parent="CanvasLayer/VBoxContainer"]
+[node name="StopwatchLabel" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1914713332]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="MapSizeLabel" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1213887061]
 layout_mode = 2
 text = "Map Size"
 horizontal_alignment = 1
 
-[node name="MapSizeLineEdit" type="LineEdit" parent="CanvasLayer/VBoxContainer"]
+[node name="MapSizeLineEdit" type="LineEdit" parent="CanvasLayer/VBoxContainer" unique_id=2121055377]
 layout_mode = 2
 placeholder_text = "Map Size"
 
-[node name="MapSizeHSlider" type="HSlider" parent="CanvasLayer/VBoxContainer"]
+[node name="MapSizeHSlider" type="HSlider" parent="CanvasLayer/VBoxContainer" unique_id=1197459623]
 layout_mode = 2
 min_value = 8.0
 max_value = 60.0
 value = 8.0
 rounded = true
 
-[node name="MineDensityLabel" type="Label" parent="CanvasLayer/VBoxContainer"]
+[node name="MineDensityLabel" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=101833348]
 layout_mode = 2
 text = "Density"
 horizontal_alignment = 1
 
-[node name="MineDensityLineEdit" type="LineEdit" parent="CanvasLayer/VBoxContainer"]
+[node name="MineDensityLineEdit" type="LineEdit" parent="CanvasLayer/VBoxContainer" unique_id=1679350039]
 layout_mode = 2
 placeholder_text = "Density"
 
-[node name="MineDensityHSlider" type="HSlider" parent="CanvasLayer/VBoxContainer"]
+[node name="MineDensityHSlider" type="HSlider" parent="CanvasLayer/VBoxContainer" unique_id=428603336]
 layout_mode = 2
 min_value = 0.1
 max_value = 0.9
 step = 0.1
 value = 0.1
 
-[node name="RestartButton" type="Button" parent="CanvasLayer/VBoxContainer"]
+[node name="RestartButton" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1100475312]
 layout_mode = 2
 size_flags_vertical = 4
 text = "[R] Restart"
 
-[node name="ViewHintLabel" type="Label" parent="CanvasLayer/VBoxContainer"]
+[node name="ViewHintLabel" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=329804989]
 layout_mode = 2
 text = "Press [V] to toggle UI"
 horizontal_alignment = 1
